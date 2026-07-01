@@ -5,8 +5,8 @@ const HowItWorks = () => {
   const steps = [
     {
       icon: <FiDownload className="text-[#17C3B2] text-2xl" />,
-      title: "Download the App",
-      description: "Install our app from Play Store or App Store",
+      title: "Login into Webiste",
+      description: "Login into our secure platform with your credentials",
       color: "bg-[#17C3B2]",
     },
     {

@@ -3,7 +3,7 @@ import { FiShield, FiDownload } from "react-icons/fi";
 
 const CTABanner = () => {
   return (
-    <section className="py-16 bg-[#1E2A38] text-white">
+    <section id="cta-banner" className="py-16 bg-[#1E2A38] text-white">
       <div className="container mx-auto px-4">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}

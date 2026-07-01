@@ -1,24 +1,32 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import AuthLayout from './ AuthLayout.jsx';
-import AuthForm from '../../componennts/Authentication/AuthForm.jsx';
-import AuthSocial from '../../componennts/Authentication/AuthSocial.jsx';
-import { loginUser } from '../../api.js';
-
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import AuthLayout from "./ AuthLayout.jsx";
+import AuthForm from "../../componennts/Authentication/AuthForm.jsx";
+import AuthSocial from "../../componennts/Authentication/AuthSocial.jsx";
+import { loginUser } from "../../api.js";
+import { useAuth } from "../../context/AuthContext.jsx";
 
 const Login = () => {
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSubmit = async (formData) => {
     setLoading(true);
+    setError("");
     try {
       const response = await loginUser(formData);
-      console.log('Logged in:', response);
-      navigate('/dash');
+      console.log("Logged in:", response);
+
+      // Store token and user data
+      if (response.token && response.user) {
+        login(response.token, response.user);
+        navigate("/fraud-detector");
+      }
     } catch (error) {
-      console.error('Login error:', error.message);
-      alert(error.message);
+      console.error("Login error:", error.message);
+      setError(error.message);
     } finally {
       setLoading(false);
     }
@@ -29,8 +37,13 @@ const Login = () => {
       title="Sign in to your account"
       subtitle="Secure your UPI transactions with our protection system"
     >
+      {error && (
+        <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-md">
+          <p className="text-red-700 text-sm">{error}</p>
+        </div>
+      )}
       <AuthForm type="login" onSubmit={handleSubmit} loading={loading} />
-      
+
       <div className="mt-6">
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
@@ -47,9 +60,9 @@ const Login = () => {
 
         <div className="mt-6 text-center">
           <p className="text-sm text-[#4B5563]">
-            Don't have an account?{' '}
+            Don't have an account?{" "}
             <button
-              onClick={() => navigate('/signup')}
+              onClick={() => navigate("/signup")}
               className="font-medium text-[#17C3B2] hover:text-[#0D9488]"
             >
               Sign up

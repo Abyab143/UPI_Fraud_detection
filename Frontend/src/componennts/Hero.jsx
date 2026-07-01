@@ -18,7 +18,7 @@ const Hero = () => {
               UPI Fraud Protection
             </span>
           </motion.div>
-          
+
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -28,7 +28,7 @@ const Hero = () => {
             Stay Safe. Stay Smart.<br />
             <span className="text-[#17C3B2]">Detect UPI Frauds Instantly.</span>
           </motion.h1>
-          
+
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -37,25 +37,28 @@ const Hero = () => {
           >
             Our intelligent system helps you identify and prevent UPI scams in real time.
           </motion.p>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4"
           >
-            <button className="bg-[#1E2A38] text-white px-8 py-3 rounded-lg hover:bg-[#1E2A38]/90 transition font-medium shadow-md">
+            <a
+              href="/fraud-detector"
+              className="bg-[#1E2A38] text-white px-8 py-3 rounded-lg hover:bg-[#1E2A38]/90 transition font-medium shadow-md text-center"
+            >
               Get Started
-            </button>
-            <button className="border border-[#1E2A38] text-[#1E2A38] px-8 py-3 rounded-lg hover:bg-[#1E2A38]/10 transition font-medium">
+            </a>
+            <a href="/#how-it-works" className="border border-[#1E2A38] text-[#1E2A38] px-8 py-3 rounded-lg hover:bg-[#1E2A38]/10 transition font-medium">
               Learn More
-            </button>
-            <button className="flex items-center justify-center text-[#1E2A38] px-6 py-3 rounded-lg hover:bg-gray-100 transition font-medium">
+            </a>
+            <a href="/fraud-detector" className="flex items-center justify-center text-[#1E2A38] px-6 py-3 rounded-lg hover:bg-gray-100 transition font-medium">
               <FiPlay className="mr-2 text-[#17C3B2]" />
               Try Demo
-            </button>
+            </a>
           </motion.div>
-          
+
           {/* Fraud Alert Badge */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -71,7 +74,7 @@ const Hero = () => {
             </div>
           </motion.div>
         </div>
-        
+
         {/* Right Content */}
         <div className="md:w-1/2">
           <motion.div
@@ -90,7 +93,7 @@ const Hero = () => {
                   </div>
                 </div>
               </div>
-              
+
               {/* Demo UI Elements */}
               <div className="absolute -bottom-4 -right-4 bg-white p-3 rounded-lg shadow-md border border-gray-200">
                 <div className="flex items-center">
@@ -99,7 +102,7 @@ const Hero = () => {
                 </div>
               </div>
             </div>
-            
+
             {/* Animated floating elements */}
             <motion.div
               animate={{

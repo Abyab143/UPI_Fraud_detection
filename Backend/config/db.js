@@ -10,7 +10,7 @@ const connectDB = async () => {
 
   try {
     const conn = await mongoose.connect(mongoURI, {
-      dbName: process.env.DB_NAME || undefined, // optional if not in URI
+      dbName: process.env.DB_NAME || 'UPiFraud', // optional if not in URI
     });
 
     console.log(`MongoDB Connected: ${conn.connection.host}`);
